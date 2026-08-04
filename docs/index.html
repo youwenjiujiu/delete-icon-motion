@@ -722,6 +722,25 @@
       stroke-width: 6.4;
       stroke-linecap: round;
       stroke-linejoin: round;
+      transform-box: fill-box;
+      transform-origin: 3px 60px;
+      will-change: transform;
+      animation-name: delete-sweep-arm-sway;
+    }
+
+    @keyframes delete-sweep-arm-sway {
+      0%, 36% { transform: rotate(0deg) scaleX(1); }
+      36% { animation-timing-function: var(--ease-soft); }
+      40% { transform: rotate(-6deg) scaleX(1); }
+      40% { animation-timing-function: cubic-bezier(.5,.1,.4,.9); }
+      45% { transform: rotate(9deg) scaleX(1.14); }
+      45% { animation-timing-function: var(--ease-soft); }
+      52% { transform: rotate(4deg) scaleX(1); }
+      52% { animation-timing-function: var(--ease-soft); }
+      57%, 59% { transform: rotate(-4deg) scaleX(1); }
+      59% { animation-timing-function: var(--ease-fold); }
+      66% { transform: rotate(3deg) scaleX(1); }
+      72%, 100% { transform: rotate(0deg) scaleX(1); }
     }
 
     .delete-sweep-foot {
@@ -793,23 +812,23 @@
     }
 
     @keyframes semantic-delete-label {
-      0%, 45% {
+      0%, 44% {
         opacity: 1;
         clip-path: inset(0 0 0 0);
         transform: translateX(0) scaleX(1);
       }
-      45% { animation-timing-function: cubic-bezier(.44,.04,.68,.28); }
-      49% {
+      44% { animation-timing-function: cubic-bezier(.44,.04,.68,.28); }
+      47% {
         opacity: 1;
         clip-path: inset(0 45% 0 0);
         transform: translateX(-20px) scaleX(.7);
       }
-      52% {
+      49.5% {
         opacity: 1;
         clip-path: inset(0 78% 0 0);
         transform: translateX(-40px) scaleX(.34);
       }
-      55%, 91% {
+      52%, 91% {
         opacity: 0;
         clip-path: inset(0 92% 0 0);
         transform: translateX(-50px) scaleX(.10);
@@ -854,47 +873,32 @@
     @keyframes semantic-delete-sweep {
       0%, 20% {
         opacity: 0;
-        transform: translate(64px,-10px) rotate(6deg) scaleX(1);
+        transform: translate(64px,-10px);
       }
       22% { opacity: .35; }
       22% { animation-timing-function: var(--ease); }
       25%, 34% {
         opacity: 1;
-        transform: translate(0,0) rotate(0deg) scaleX(1);
+        transform: translate(0,0);
       }
       34% { animation-timing-function: var(--ease-soft); }
       38% {
         opacity: 1;
-        transform: translate(10px,-4px) rotate(-4deg) scaleX(1);
+        transform: translate(10px,-4px);
       }
-      38% { animation-timing-function: cubic-bezier(.5,.12,.62,.58); }
-      42% {
-        opacity: 1;
-        transform: translate(-44px,-2px) rotate(3deg) scaleX(1.12);
-      }
-      42% { animation-timing-function: cubic-bezier(.32,.3,.58,.62); }
-      46% {
-        opacity: 1;
-        transform: translate(-95px,0) rotate(7deg) scaleX(1.03);
-      }
-      46% { animation-timing-function: cubic-bezier(.2,.35,.6,.72); }
-      52% {
-        opacity: 1;
-        transform: translate(-155px,-8px) rotate(3deg) scaleX(1);
-      }
-      52% { animation-timing-function: cubic-bezier(.3,.4,.6,1); }
+      38% { animation-timing-function: cubic-bezier(.45,.05,.15,1); }
       57%, 59% {
         opacity: 1;
-        transform: translate(-181px,-20px) rotate(-3deg) scaleX(1);
+        transform: translate(-181px,-20px);
       }
       59% { animation-timing-function: var(--ease-fold); }
       72% {
         opacity: 1;
-        transform: translate(0,0) rotate(0deg) scaleX(1);
+        transform: translate(0,0);
       }
       76%, 100% {
         opacity: 0;
-        transform: translate(47px,-6px) rotate(6deg) scaleX(1);
+        transform: translate(47px,-6px);
       }
     }
 
@@ -1093,7 +1097,7 @@
     <path d="m113 45 11 2-3 2-10-1Z"/>
   </g>
   <g class="delete-sweep anim">
-    <path class="delete-sweep-arm" d="M315 0 260 57"/>
+    <path class="delete-sweep-arm anim" d="M315 0 260 57"/>
     <path class="delete-sweep-foot" d="M249 56.5c2.7-1.4 5.6-2.1 8.6-2l15.8.7c1.8.1 2.7 1.5 1.8 3l-4.3 7.1c-.7 1.2-1.7 1.7-3.1 1.7h-31.5c-2.3 0-3-1.8-1.1-3.1Z"/>
   </g>
 </svg></div>
